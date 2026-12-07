@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EMS Connect — طراحی اتصالات سازه فولادی</title>
-<meta name="description" content="EMS Connect — نرم‌افزار طراحی اتصالات سازه فولادی با محاسبات دستی کامل، نقشه DXF و ورودی از ETABS و SAP2000.">
+<title>EMS Connect — Steel Connection Design</title>
+<meta name="description" content="EMS Connect — steel connection design software with full hand calculations, DXF drawings, and direct input from ETABS and SAP2000.">
 <link rel="icon" href="media/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a1020; --bg2:#0e1730; --card:#121c38; --line:#243154;
@@ -18,12 +18,11 @@
 html,body{margin:0;padding:0}
 body{
   background:var(--bg); color:var(--txt);
-  font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
-  line-height:1.8; -webkit-font-smoothing:antialiased;
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
 }
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.en{font-family:"Inter",sans-serif;direction:ltr;unicode-bidi:isolate}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
@@ -31,13 +30,13 @@ a{color:inherit}
 .hero .veil{position:absolute;inset:0;background:
    linear-gradient(180deg,rgba(10,16,32,.72) 0%,rgba(10,16,32,.58) 40%,rgba(10,16,32,.92) 100%)}
 .hero .inner{position:relative;z-index:2;width:100%;text-align:center;padding:70px 20px}
-.logo{display:inline-flex;align-items:center;gap:14px;margin-bottom:10px}
+.logo{display:inline-flex;align-items:center;gap:16px;margin-bottom:12px}
 .logo .mark{width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,var(--brand),#2563eb);
   display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,99,235,.45)}
 .logo .mark span{display:block;width:30px;height:4px;background:#fff;border-radius:3px;box-shadow:0 -9px 0 #fff,0 9px 0 #fff}
-.logo h1{font-family:"Inter",sans-serif;font-weight:800;font-size:clamp(34px,6vw,58px);margin:0;letter-spacing:-1px}
-.tag{font-size:clamp(18px,2.6vw,26px);font-weight:700;margin:6px 0 4px}
-.sub{color:var(--mut);font-size:clamp(14px,2vw,18px);margin:0 auto;max-width:640px}
+.logo h1{font-weight:800;font-size:clamp(34px,6vw,58px);margin:0;letter-spacing:-1px}
+.tag{font-size:clamp(18px,2.6vw,27px);font-weight:700;margin:8px 0 6px}
+.sub{color:var(--mut);font-size:clamp(14px,2vw,18px);margin:0 auto;max-width:650px}
 .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 10px}
 .chip{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13px;color:#cfe0ff}
 .cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:linear-gradient(135deg,var(--brand),#2563eb);
@@ -49,7 +48,7 @@ a{color:inherit}
 /* ---------- SECTIONS ---------- */
 section{padding:66px 0}
 .h2{font-size:clamp(24px,4vw,34px);font-weight:800;text-align:center;margin:0 0 8px}
-.h2s{color:var(--mut);text-align:center;margin:0 auto 38px;max-width:620px}
+.h2s{color:var(--mut);text-align:center;margin:0 auto 38px;max-width:640px}
 
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
@@ -72,20 +71,25 @@ section{padding:66px 0}
 
 /* ---------- DOWNLOAD ---------- */
 .dl{text-align:center}
-.form{max-width:440px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
-.form label{display:block;text-align:right;font-size:14px;color:var(--mut);margin:12px 2px 6px}
-.form input{width:100%;background:#0b1430;border:1px solid var(--line);border-radius:11px;color:var(--txt);
+.form{max-width:470px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;text-align:left}
+.form label{display:block;font-size:14px;color:var(--mut);margin:12px 2px 6px}
+.form input[type=text],.form input[type=email]{width:100%;background:#0b1430;border:1px solid var(--line);border-radius:11px;color:var(--txt);
   padding:13px 14px;font-family:inherit;font-size:15px;outline:none}
 .form input:focus{border-color:var(--brand)}
-.dlbtn{width:100%;margin-top:20px;background:linear-gradient(135deg,var(--brand),#2563eb);color:#fff;border:0;
+.terms{margin-top:20px;background:#0b1430;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.terms-h{font-weight:700;font-size:14px;margin-bottom:6px;color:#dce7ff}
+.terms ol{margin:0;padding-inline-start:18px;color:var(--mut);font-size:13px;line-height:1.6}
+.terms li{margin:7px 0}
+.terms b{color:#cfe0ff}
+.agree{display:flex;align-items:flex-start;gap:9px;margin-top:14px;font-size:14px;color:#cfe0ff;cursor:pointer}
+.agree input{margin-top:3px;width:17px;height:17px;accent-color:var(--brand);flex:0 0 auto}
+.dlbtn{width:100%;margin-top:18px;background:linear-gradient(135deg,var(--brand),#2563eb);color:#fff;border:0;
   border-radius:13px;padding:15px;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;transition:opacity .15s}
 .dlbtn:disabled{opacity:.45;cursor:not-allowed}
-.note{color:var(--mut);font-size:13px;margin-top:14px}
-.meta{color:var(--mut);font-size:13px;margin-top:8px}
-.meta .en{color:#cfe0ff}
+.note{color:var(--mut);font-size:13px;margin-top:14px;text-align:center}
+.meta{color:var(--mut);font-size:13px;margin-top:14px}
 
 footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--mut);font-size:13px}
-footer .en{color:#cfe0ff}
 </style>
 </head>
 <body>
@@ -101,59 +105,59 @@ footer .en{color:#cfe0ff}
       <div class="mark"><span></span></div>
       <h1>EMS Connect</h1>
     </div>
-    <p class="tag">طراحی اتصالات سازه فولادی — زنده و دقیق</p>
-    <p class="sub">از یک اتصال تا کلِ اسکلت ساختمان؛ با محاسبات دستیِ کامل مطابق <span class="en">CSA S16</span> و <span class="en">AISC 360</span>.</p>
+    <p class="tag">Steel connection design — live and exact</p>
+    <p class="sub">From a single connection to a whole steel frame, with full hand calculations to CSA S16 and AISC 360.</p>
     <div class="chips">
-      <span class="chip">ویندوز</span>
-      <span class="chip">محاسبات قابل بازبینی دستی</span>
-      <span class="chip">نمای ۲ و ۳ بُعدی زنده</span>
-      <span class="chip en">ETABS / SAP2000</span>
+      <span class="chip">Windows</span>
+      <span class="chip">Hand-checkable calculations</span>
+      <span class="chip">Live 2D &amp; 3D</span>
+      <span class="chip">ETABS / SAP2000</span>
     </div>
-    <a class="cta" href="#download">دانلود رایگان <small>نسخه ویندوز</small></a>
+    <a class="cta" href="#download">Free download <small>Windows</small></a>
   </div>
 </header>
 
 <!-- FEATURES -->
 <section>
   <div class="wrap">
-    <h2 class="h2">چه کاری انجام می‌دهد</h2>
-    <p class="h2s">ابزارهایی که کارِ روزمره‌ی طراحیِ اتصال را سریع، دقیق و قابل دفاع می‌کند.</p>
+    <h2 class="h2">What it does</h2>
+    <p class="h2s">The tools that make everyday connection design fast, exact and defensible.</p>
     <div class="grid">
 
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-        <h3>محاسبات دستیِ کامل</h3>
-        <p>هر چک با فرمول، اعداد همان اتصال، و بندِ آیین‌نامه نمایش داده می‌شود — کاملاً قابل بازبینی با دست.</p>
+        <h3>Full hand calculations</h3>
+        <p>Every check shows the formula, the numbers of that connection, and the code clause — fully checkable by hand.</p>
       </div>
 
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 9h16M9 9v10"/></svg></div>
-        <h3>تهیه نقشه‌های <span class="en">DXF</span> با چند کلیک</h3>
-        <p>نقشه‌های اجراییِ اتصال با مقاطع واقعی، فقط با چند کلیک آماده و خروجی گرفته می‌شود.</p>
+        <h3>DXF drawings in a few clicks</h3>
+        <p>Shop drawings of the connection, with real section shapes, ready and exported in just a few clicks.</p>
       </div>
 
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 21V8l6-4 6 4v13"/><path d="M10 21v-6h4v6"/></svg></div>
-        <h3>طراحیِ کلِ اسکلت از <span class="en">ETABS / SAP2000</span></h3>
-        <p>فقط با نتایجِ اکسپورت‌شده از <span class="en">ETABS</span> یا <span class="en">SAP2000</span>، تمام اتصالاتِ اسکلت فولادی طراحی می‌شود.</p>
+        <h3>Whole frame from ETABS / SAP2000</h3>
+        <p>With only the exported results from ETABS or SAP2000, every connection of the steel frame is designed.</p>
       </div>
 
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 16h16v4H4z"/><path d="M12 16V7"/><path d="M8 7h8"/></svg></div>
-        <h3>طراحیِ بیس‌پلیت</h3>
-        <p>طراحیِ کاملِ صفحه‌ستون و بولت‌های مهاری با کنترل‌های آیین‌نامه‌ای.</p>
+        <h3>Base plate design</h3>
+        <p>Complete base-plate and anchor-bolt design with the code checks in place.</p>
       </div>
 
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M6 6l12 12M18 6L6 18"/></svg></div>
-        <h3>طراحیِ اتصالاتِ نامتعارف</h3>
-        <p>اتصالاتی که در جدول‌های استاندارد نیستند هم با همان دقت مدل و کنترل می‌شوند.</p>
+        <h3>Custom (non-standard) connections</h3>
+        <p>Connections that aren't in the standard tables are modelled and checked with the same rigor.</p>
       </div>
 
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.6"/><circle cx="14" cy="17" r="1.6"/></svg></div>
-        <h3>مقطع‌سازِ حرفه‌ای</h3>
-        <p>ساختِ مقاطعِ دلخواه و مدیریتِ کتابخانه‌ی مقاطع، به‌صورت حرفه‌ای.</p>
+        <h3>Professional section builder</h3>
+        <p>Build your own sections and manage the section library, professionally.</p>
       </div>
 
     </div>
@@ -163,18 +167,18 @@ footer .en{color:#cfe0ff}
 <!-- GALLERY -->
 <section class="gal">
   <div class="wrap">
-    <h2 class="h2">نگاهی به برنامه</h2>
-    <p class="h2s">از مدلِ سه‌بعدیِ اتصال تا دفترِ محاسبات و نقشه‌ی اجرایی.</p>
+    <h2 class="h2">A look inside</h2>
+    <p class="h2s">From the 3D model of a connection to the calculation book and the shop drawing.</p>
     <div class="gwrap">
-      <div class="shot"><img src="media/shot1.jpg" alt="اتصال تیر به ستون با گاست و بریس"><div class="cap">اتصال تیر به ستون — گاست و بریس</div></div>
-      <div class="shot"><img src="media/shot2.jpg" alt="اتصال با نشیمن و بریس"><div class="cap">اتصال نشیمن و بریس — کنترل زنده</div></div>
-      <div class="shot"><img src="media/shot3.jpg" alt="بیس‌پلیت ستون قوطی با بریس"><div class="cap">بیس‌پلیت — ستون قوطی و بریس</div></div>
-      <div class="shot"><img src="media/shot4.jpg" alt="دفتر محاسبات اتصال"><div class="cap">دفترِ محاسبات — فرمول و بندِ آیین‌نامه</div></div>
-      <div class="shot"><img src="media/shot5.jpg" alt="نقشه اجرایی اتصال"><div class="cap">نقشه‌ی اجرایی — خروجیِ <span class="en">DXF</span></div></div>
+      <div class="shot"><img src="media/shot1.jpg" alt="Beam-to-column with gusset and brace"><div class="cap">Beam-to-column — gusset &amp; brace</div></div>
+      <div class="shot"><img src="media/shot2.jpg" alt="Seat and brace connection"><div class="cap">Seat &amp; brace — live checks</div></div>
+      <div class="shot"><img src="media/shot3.jpg" alt="Base plate on HSS column with brace"><div class="cap">Base plate — HSS column &amp; brace</div></div>
+      <div class="shot"><img src="media/shot4.jpg" alt="Connection calculation book"><div class="cap">Calculation book — formula &amp; clause</div></div>
+      <div class="shot"><img src="media/shot5.jpg" alt="Connection shop drawing"><div class="cap">Shop drawing — DXF output</div></div>
       <div class="shot" style="align-items:center;justify-content:center;background:var(--card)">
         <div style="padding:26px;text-align:center">
-          <div style="font-size:30px;font-weight:800" class="en" dir="ltr">CSA S16<br>AISC 360</div>
-          <div style="color:var(--mut);margin-top:8px">کنترل بر اساس آیین‌نامه‌های کانادا و آمریکا</div>
+          <div style="font-size:30px;font-weight:800">CSA S16<br>AISC 360</div>
+          <div style="color:var(--mut);margin-top:8px">Checks to the Canadian and US codes</div>
         </div>
       </div>
     </div>
@@ -184,42 +188,55 @@ footer .en{color:#cfe0ff}
 <!-- DOWNLOAD -->
 <section id="download" class="dl">
   <div class="wrap">
-    <h2 class="h2">دانلود <span class="en">EMS Connect</span></h2>
-    <p class="h2s">نامِ خود را وارد کنید و نسخه‌ی ویندوز را دریافت کنید. هنگامِ اولین اجرا، ایمیلتان با یک کد تأیید می‌شود.</p>
+    <h2 class="h2">Download EMS Connect</h2>
+    <p class="h2s">Enter your details and get the Windows version. On first launch, your email is confirmed with a code.</p>
     <form class="form" id="dlform" onsubmit="return false">
-      <label>نام و نام خانوادگی</label>
-      <input id="f_name" type="text" autocomplete="name" placeholder="مثلاً سعید خانی">
-      <label>شرکت / دفتر</label>
-      <input id="f_co" type="text" autocomplete="organization" placeholder="نام شرکت">
-      <label>ایمیل</label>
-      <input id="f_mail" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:left">
-      <button class="dlbtn" id="dlbtn" disabled>دانلود رایگان</button>
-      <p class="note">با دانلود، نسخه‌ی نصبِ ویندوز (<span class="en">EMS_Connect_Setup.exe</span>) دریافت می‌شود. بدون نیاز به دسترسیِ مدیر.</p>
+      <label>Full name</label>
+      <input id="f_name" type="text" autocomplete="name" placeholder="e.g. Saeid Khani">
+      <label>Company / office</label>
+      <input id="f_co" type="text" autocomplete="organization" placeholder="Company name">
+      <label>Email</label>
+      <input id="f_mail" type="email" autocomplete="email" placeholder="name@example.com">
+
+      <div class="terms">
+        <div class="terms-h">Policies &amp; terms of use</div>
+        <ol>
+          <li><b>Design-responsibility disclaimer:</b> EMS Connect is a design aid. Full responsibility for the design, checking of results and engineering judgment rests with the user (the responsible engineer). Results must be verified by a qualified engineer before use in construction. The author accepts no liability for designs, results or damages arising from its use.</li>
+          <li><b>No warranty:</b> The software is provided "as is", without warranty of any kind, express or implied, including fitness for a particular purpose. You use it at your own risk.</li>
+          <li><b>Privacy:</b> On first launch your name, company and email are collected and your machine is registered. This is used only for licensing and update notifications, and is not shared with third parties.</li>
+          <li><b>Licence &amp; no copying:</b> This software is licensed for use, not sold. You agree not to copy, reverse-engineer, decompile, redistribute, or attempt to bypass its protection.</li>
+          <li><b>Governing law:</b> These terms are governed by the laws of the Province of British Columbia and the applicable laws of Canada.</li>
+        </ol>
+      </div>
+      <label class="agree"><input id="f_agree" type="checkbox"> I have read and accept the policies and terms above.</label>
+
+      <button class="dlbtn" id="dlbtn" disabled>Free download</button>
+      <p class="note">Downloads the Windows installer (EMS_Connect_Setup.exe). No administrator rights needed.</p>
     </form>
-    <p class="meta">آخرین نسخه: <span class="en">v3.44</span> · حجم ≈ ۸۷ مگابایت · آپدیتِ خودکار داخلِ برنامه</p>
+    <p class="meta">Latest version: v3.44 · size ≈ 87 MB · automatic in-app updates</p>
   </div>
 </section>
 
 <footer>
-  © ۲۰۲۶ <span class="en">Saeid Khani (Sam)</span> — تمامی حقوق محفوظ است. ·
-  <span class="en" dir="ltr">saeid.ceg@gmail.com</span>
+  © 2026 Saeid Khani (Sam) — All rights reserved. · saeid.ceg@gmail.com
 </footer>
 
 <script>
 (function(){
   var RELEASE="https://github.com/SAM-EMS-Connect/SAM-EMS-Connect.github.io/releases/latest/download/EMS_Connect_Setup.exe";
   var name=document.getElementById('f_name'),co=document.getElementById('f_co'),
-      mail=document.getElementById('f_mail'),btn=document.getElementById('dlbtn');
+      mail=document.getElementById('f_mail'),agree=document.getElementById('f_agree'),
+      btn=document.getElementById('dlbtn');
   function ok(){
     var m=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value.trim());
-    btn.disabled=!(name.value.trim() && co.value.trim() && m);
+    btn.disabled=!(name.value.trim() && co.value.trim() && m && agree.checked);
   }
   [name,co,mail].forEach(function(el){el.addEventListener('input',ok)});
-  // remember locally (the verified capture happens in-app on first launch)
+  agree.addEventListener('change',ok);
   try{var s=JSON.parse(localStorage.getItem('emsc_lead')||'{}');
       if(s.name){name.value=s.name;co.value=s.co||'';mail.value=s.mail||'';ok();}}catch(e){}
   document.getElementById('dlform').addEventListener('submit',function(){
-    try{localStorage.setItem('emsc_lead',JSON.stringify({name:name.value.trim(),co:co.value.trim(),mail:mail.value.trim(),t:Date.now()}));}catch(e){}
+    try{localStorage.setItem('emsc_lead',JSON.stringify({name:name.value.trim(),co:co.value.trim(),mail:mail.value.trim(),agreed:true,t:Date.now()}));}catch(e){}
     window.location.href=RELEASE;
   });
 })();
