@@ -1,134 +1,228 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EMS Connect — Steel Connection Design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMS Connect — طراحی اتصالات سازه فولادی</title>
+<meta name="description" content="EMS Connect — نرم‌افزار طراحی اتصالات سازه فولادی با محاسبات دستی کامل، نقشه DXF و ورودی از ETABS و SAP2000.">
+<link rel="icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Inter:wght@600;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0e1726; --bg2:#13203a; --card:#172a4a; --line:#24385f;
-    --txt:#eaf1fb; --mut:#9db2d4; --accent:#3d9bff; --accent2:#1f6fd6; --ok:#36c08a;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:
-     radial-gradient(1200px 600px at 70% -10%,#1b2d52 0,transparent 60%),var(--bg);
-     color:var(--txt);line-height:1.6}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  header{padding:60px 0 30px;text-align:center}
-  .logo{display:inline-flex;align-items:center;gap:14px;margin-bottom:18px}
-  .logo .mark{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));
-     display:grid;place-items:center;box-shadow:0 10px 30px rgba(61,155,255,.35)}
-  .logo .mark svg{width:30px;height:30px}
-  h1{font-size:40px;margin:0;letter-spacing:.3px}
-  .tag{color:var(--mut);font-size:18px;margin-top:8px}
-  .badge{display:inline-block;margin-top:14px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;
-     color:var(--mut);font-size:13px}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:34px 0}
-  @media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
-  .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
-     border-radius:16px;padding:22px}
-  .card h3{margin:0 0 6px;font-size:18px}
-  .card p{margin:0;color:var(--mut);font-size:15px}
-  .ico{width:44px;height:44px;border-radius:12px;background:#0f1d36;border:1px solid var(--line);
-     display:grid;place-items:center;margin-bottom:14px}
-  .ico svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8}
-  .dl{background:linear-gradient(180deg,#14264a,#0f1d36);border:1px solid var(--line);border-radius:20px;
-     padding:30px;margin:30px 0 50px;text-align:center}
-  .dl h2{margin:0 0 6px;font-size:26px}
-  .dl p{color:var(--mut);margin:0 0 20px}
-  .form{max-width:440px;margin:0 auto;text-align:left}
-  .form label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
-  .form input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
-     background:#0c182e;color:var(--txt);font-size:15px}
-  .form input:focus{outline:none;border-color:var(--accent)}
-  .btn{display:inline-block;margin-top:22px;padding:14px 30px;border:0;border-radius:12px;cursor:pointer;
-     background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:17px;font-weight:600;
-     text-decoration:none;box-shadow:0 10px 30px rgba(61,155,255,.35);transition:.15s}
-  .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
-  .btn:not([disabled]):hover{transform:translateY(-1px)}
-  .note{color:var(--mut);font-size:13px;margin-top:14px}
-  .hint{color:#ffb4a1;font-size:13px;min-height:18px;margin-top:8px}
-  footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--mut);font-size:13px;text-align:center}
+:root{
+  --bg:#0a1020; --bg2:#0e1730; --card:#121c38; --line:#243154;
+  --txt:#eaf0ff; --mut:#9fb0d6; --brand:#3b82f6; --brand2:#60a5fa; --ok:#34d399;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  line-height:1.8; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.en{font-family:"Inter",sans-serif;direction:ltr;unicode-bidi:isolate}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.hero .veil{position:absolute;inset:0;background:
+   linear-gradient(180deg,rgba(10,16,32,.72) 0%,rgba(10,16,32,.58) 40%,rgba(10,16,32,.92) 100%)}
+.hero .inner{position:relative;z-index:2;width:100%;text-align:center;padding:70px 20px}
+.logo{display:inline-flex;align-items:center;gap:14px;margin-bottom:10px}
+.logo .mark{width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,var(--brand),#2563eb);
+  display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,99,235,.45)}
+.logo .mark span{display:block;width:30px;height:4px;background:#fff;border-radius:3px;box-shadow:0 -9px 0 #fff,0 9px 0 #fff}
+.logo h1{font-family:"Inter",sans-serif;font-weight:800;font-size:clamp(34px,6vw,58px);margin:0;letter-spacing:-1px}
+.tag{font-size:clamp(18px,2.6vw,26px);font-weight:700;margin:6px 0 4px}
+.sub{color:var(--mut);font-size:clamp(14px,2vw,18px);margin:0 auto;max-width:640px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 10px}
+.chip{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13px;color:#cfe0ff}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:linear-gradient(135deg,var(--brand),#2563eb);
+  color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:15px 34px;border-radius:14px;
+  box-shadow:0 14px 34px rgba(37,99,235,.5);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta small{font-weight:500;opacity:.85;font-size:12px}
+
+/* ---------- SECTIONS ---------- */
+section{padding:66px 0}
+.h2{font-size:clamp(24px,4vw,34px);font-weight:800;text-align:center;margin:0 0 8px}
+.h2s{color:var(--mut);text-align:center;margin:0 auto 38px;max-width:620px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px;transition:transform .15s,border-color .15s}
+.feat:hover{transform:translateY(-4px);border-color:#34508f}
+.feat .ic{width:52px;height:52px;border-radius:13px;background:rgba(59,130,246,.14);display:grid;place-items:center;margin-bottom:16px}
+.feat .ic svg{width:26px;height:26px;stroke:var(--brand2);fill:none;stroke-width:1.9}
+.feat h3{margin:0 0 6px;font-size:19px;font-weight:700}
+.feat p{margin:0;color:var(--mut);font-size:15px}
+
+/* ---------- GALLERY ---------- */
+.gal{background:var(--bg2)}
+.gwrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.gwrap{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gwrap{grid-template-columns:1fr}}
+.shot{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.shot img{width:100%;height:220px;object-fit:contain;background:#f4f6fb;padding:6px}
+.shot .cap{padding:12px 14px;background:var(--card);color:#dce7ff;font-size:14px;font-weight:600;border-top:1px solid var(--line)}
+
+/* ---------- DOWNLOAD ---------- */
+.dl{text-align:center}
+.form{max-width:440px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.form label{display:block;text-align:right;font-size:14px;color:var(--mut);margin:12px 2px 6px}
+.form input{width:100%;background:#0b1430;border:1px solid var(--line);border-radius:11px;color:var(--txt);
+  padding:13px 14px;font-family:inherit;font-size:15px;outline:none}
+.form input:focus{border-color:var(--brand)}
+.dlbtn{width:100%;margin-top:20px;background:linear-gradient(135deg,var(--brand),#2563eb);color:#fff;border:0;
+  border-radius:13px;padding:15px;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;transition:opacity .15s}
+.dlbtn:disabled{opacity:.45;cursor:not-allowed}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+.meta{color:var(--mut);font-size:13px;margin-top:8px}
+.meta .en{color:#cfe0ff}
+
+footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--mut);font-size:13px}
+footer .en{color:#cfe0ff}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+
+<!-- HERO -->
+<header class="hero">
+  <video autoplay muted loop playsinline poster="media/poster.jpg">
+    <source src="media/hero.mp4" type="video/mp4">
+  </video>
+  <div class="veil"></div>
+  <div class="inner">
     <div class="logo">
-      <div class="mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 7h16v3H4zM4 14h16v3H4z"/></svg></div>
+      <div class="mark"><span></span></div>
       <h1>EMS Connect</h1>
     </div>
-    <div class="tag">Steel connection design to CSA&nbsp;S16 and AISC&nbsp;360 (LRFD)</div>
-    <div class="badge">Windows desktop · hand-checkable calculations · 2D &amp; 3D</div>
-  </header>
-
-  <div class="grid">
-    <div class="card">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg></div>
-      <h3>Every common connection</h3>
-      <p>Beam-to-column, base plates, splices, braces &amp; gussets, HSS, shear tabs, end plates — with a full calculation book.</p>
+    <p class="tag">طراحی اتصالات سازه فولادی — زنده و دقیق</p>
+    <p class="sub">از یک اتصال تا کلِ اسکلت ساختمان؛ با محاسبات دستیِ کامل مطابق <span class="en">CSA S16</span> و <span class="en">AISC 360</span>.</p>
+    <div class="chips">
+      <span class="chip">ویندوز</span>
+      <span class="chip">محاسبات قابل بازبینی دستی</span>
+      <span class="chip">نمای ۲ و ۳ بُعدی زنده</span>
+      <span class="chip en">ETABS / SAP2000</span>
     </div>
-    <div class="card">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg></div>
-      <h3>Live 3D &amp; drawings</h3>
-      <p>See the joint in 3D, edit any dimension, and export clean DXF drawings with real shapes, marks and tables.</p>
-    </div>
-    <div class="card">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 4v16M4 9h16"/></svg></div>
-      <h3>Import your model</h3>
-      <p>Bring joints in from ETABS / SAP2000 / STAAD and design every connection in the building at once.</p>
-    </div>
-    <div class="card">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
-      <h3>Codes you trust</h3>
-      <p>CSA&nbsp;S16 and AISC&nbsp;360, plus CISC, NBCC and ACI anchor checks — every result traceable to a clause.</p>
-    </div>
+    <a class="cta" href="#download">دانلود رایگان <small>نسخه ویندوز</small></a>
   </div>
+</header>
 
-  <div class="dl" id="download">
-    <h2>Get EMS Connect</h2>
-    <p>Enter your details, then download the installer. First launch confirms your email.</p>
-    <form class="form" id="f" onsubmit="return false;">
-      <label>Full name</label>
-      <input id="name" type="text" autocomplete="name" placeholder="Your name">
-      <label>Company</label>
-      <input id="company" type="text" autocomplete="organization" placeholder="Your company">
-      <label>Email</label>
-      <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-      <div class="hint" id="hint"></div>
-      <div style="text-align:center">
-        <a class="btn" id="dlbtn" href="#" disabled>Download for Windows</a>
+<!-- FEATURES -->
+<section>
+  <div class="wrap">
+    <h2 class="h2">چه کاری انجام می‌دهد</h2>
+    <p class="h2s">ابزارهایی که کارِ روزمره‌ی طراحیِ اتصال را سریع، دقیق و قابل دفاع می‌کند.</p>
+    <div class="grid">
+
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <h3>محاسبات دستیِ کامل</h3>
+        <p>هر چک با فرمول، اعداد همان اتصال، و بندِ آیین‌نامه نمایش داده می‌شود — کاملاً قابل بازبینی با دست.</p>
       </div>
-      <div class="note">~85&nbsp;MB · Windows&nbsp;10/11 · no admin rights needed</div>
-    </form>
-  </div>
 
-  <footer>
-    © 2026 Saeid Khani (Sam) · EMS Connect. All rights reserved.<br>
-    Proprietary software. Unauthorized copying or distribution is prohibited.
-  </footer>
-</div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 9h16M9 9v10"/></svg></div>
+        <h3>تهیه نقشه‌های <span class="en">DXF</span> با چند کلیک</h3>
+        <p>نقشه‌های اجراییِ اتصال با مقاطع واقعی، فقط با چند کلیک آماده و خروجی گرفته می‌شود.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 21V8l6-4 6 4v13"/><path d="M10 21v-6h4v6"/></svg></div>
+        <h3>طراحیِ کلِ اسکلت از <span class="en">ETABS / SAP2000</span></h3>
+        <p>فقط با نتایجِ اکسپورت‌شده از <span class="en">ETABS</span> یا <span class="en">SAP2000</span>، تمام اتصالاتِ اسکلت فولادی طراحی می‌شود.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 16h16v4H4z"/><path d="M12 16V7"/><path d="M8 7h8"/></svg></div>
+        <h3>طراحیِ بیس‌پلیت</h3>
+        <p>طراحیِ کاملِ صفحه‌ستون و بولت‌های مهاری با کنترل‌های آیین‌نامه‌ای.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+        <h3>طراحیِ اتصالاتِ نامتعارف</h3>
+        <p>اتصالاتی که در جدول‌های استاندارد نیستند هم با همان دقت مدل و کنترل می‌شوند.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.6"/><circle cx="14" cy="17" r="1.6"/></svg></div>
+        <h3>مقطع‌سازِ حرفه‌ای</h3>
+        <p>ساختِ مقاطعِ دلخواه و مدیریتِ کتابخانه‌ی مقاطع، به‌صورت حرفه‌ای.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal">
+  <div class="wrap">
+    <h2 class="h2">نگاهی به برنامه</h2>
+    <p class="h2s">از مدلِ سه‌بعدیِ اتصال تا دفترِ محاسبات و نقشه‌ی اجرایی.</p>
+    <div class="gwrap">
+      <div class="shot"><img src="media/shot1.jpg" alt="اتصال تیر به ستون با گاست و بریس"><div class="cap">اتصال تیر به ستون — گاست و بریس</div></div>
+      <div class="shot"><img src="media/shot2.jpg" alt="اتصال با نشیمن و بریس"><div class="cap">اتصال نشیمن و بریس — کنترل زنده</div></div>
+      <div class="shot"><img src="media/shot3.jpg" alt="بیس‌پلیت ستون قوطی با بریس"><div class="cap">بیس‌پلیت — ستون قوطی و بریس</div></div>
+      <div class="shot"><img src="media/shot4.jpg" alt="دفتر محاسبات اتصال"><div class="cap">دفترِ محاسبات — فرمول و بندِ آیین‌نامه</div></div>
+      <div class="shot"><img src="media/shot5.jpg" alt="نقشه اجرایی اتصال"><div class="cap">نقشه‌ی اجرایی — خروجیِ <span class="en">DXF</span></div></div>
+      <div class="shot" style="align-items:center;justify-content:center;background:var(--card)">
+        <div style="padding:26px;text-align:center">
+          <div style="font-size:30px;font-weight:800" class="en" dir="ltr">CSA S16<br>AISC 360</div>
+          <div style="color:var(--mut);margin-top:8px">کنترل بر اساس آیین‌نامه‌های کانادا و آمریکا</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download" class="dl">
+  <div class="wrap">
+    <h2 class="h2">دانلود <span class="en">EMS Connect</span></h2>
+    <p class="h2s">نامِ خود را وارد کنید و نسخه‌ی ویندوز را دریافت کنید. هنگامِ اولین اجرا، ایمیلتان با یک کد تأیید می‌شود.</p>
+    <form class="form" id="dlform" onsubmit="return false">
+      <label>نام و نام خانوادگی</label>
+      <input id="f_name" type="text" autocomplete="name" placeholder="مثلاً سعید خانی">
+      <label>شرکت / دفتر</label>
+      <input id="f_co" type="text" autocomplete="organization" placeholder="نام شرکت">
+      <label>ایمیل</label>
+      <input id="f_mail" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:left">
+      <button class="dlbtn" id="dlbtn" disabled>دانلود رایگان</button>
+      <p class="note">با دانلود، نسخه‌ی نصبِ ویندوز (<span class="en">EMS_Connect_Setup.exe</span>) دریافت می‌شود. بدون نیاز به دسترسیِ مدیر.</p>
+    </form>
+    <p class="meta">آخرین نسخه: <span class="en">v3.44</span> · حجم ≈ ۸۷ مگابایت · آپدیتِ خودکار داخلِ برنامه</p>
+  </div>
+</section>
+
+<footer>
+  © ۲۰۲۶ <span class="en">Saeid Khani (Sam)</span> — تمامی حقوق محفوظ است. ·
+  <span class="en" dir="ltr">saeid.ceg@gmail.com</span>
+</footer>
 
 <script>
-  // Direct link to the newest installer in GitHub Releases (always latest).
-  var RELEASE = "https://github.com/SAM-EMS-Connect/SAM-EMS-Connect.github.io/releases/latest/download/EMS_Connect_Setup.exe";
-  var name=document.getElementById('name'), company=document.getElementById('company'),
-      email=document.getElementById('email'), btn=document.getElementById('dlbtn'), hint=document.getElementById('hint');
-  function valid(){
-    var e=email.value.trim();
-    return name.value.trim() && company.value.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+(function(){
+  var RELEASE="https://github.com/SAM-EMS-Connect/SAM-EMS-Connect.github.io/releases/latest/download/EMS_Connect_Setup.exe";
+  var name=document.getElementById('f_name'),co=document.getElementById('f_co'),
+      mail=document.getElementById('f_mail'),btn=document.getElementById('dlbtn');
+  function ok(){
+    var m=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value.trim());
+    btn.disabled=!(name.value.trim() && co.value.trim() && m);
   }
-  function refresh(){
-    if(valid()){ btn.removeAttribute('disabled'); hint.textContent=''; }
-    else { btn.setAttribute('disabled','disabled'); }
-  }
-  [name,company,email].forEach(function(el){ el.addEventListener('input',refresh); });
-  btn.addEventListener('click',function(ev){
-    if(!valid()){ ev.preventDefault(); hint.textContent='Please fill your name, company and a valid email.'; return; }
-    // start the download
-    window.location.href = RELEASE;
+  [name,co,mail].forEach(function(el){el.addEventListener('input',ok)});
+  // remember locally (the verified capture happens in-app on first launch)
+  try{var s=JSON.parse(localStorage.getItem('emsc_lead')||'{}');
+      if(s.name){name.value=s.name;co.value=s.co||'';mail.value=s.mail||'';ok();}}catch(e){}
+  document.getElementById('dlform').addEventListener('submit',function(){
+    try{localStorage.setItem('emsc_lead',JSON.stringify({name:name.value.trim(),co:co.value.trim(),mail:mail.value.trim(),t:Date.now()}));}catch(e){}
+    window.location.href=RELEASE;
   });
-  refresh();
+})();
 </script>
 </body>
 </html>
