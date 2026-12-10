@@ -1,0 +1,22 @@
+{
+ "version": "3.48",
+ "notes": "EMS Connect 3.48\n\n- Web doubler: edited only in its own card; it always stays inside the beam web (or the web extension plate) and the program tells you the size it used.\n- Download and first run now need a personal access code.\n- The installer removes its own file after the installation.",
+ "size": 91717805,
+ "part": 8388608,
+ "dir": "dl/3.48",
+ "parts": [
+  "6cae33136fe3b27a1413c06390e5128e4148f3000fed4637cb2f50d3a70bb7bd",
+  "f74bf755c09b7d971a69429681b0b5965fc6daac47a61bc65955a003abc48276",
+  "c78e40b961b080460c16f10080660ab600c863fb68890b7380f8f6d5ed3d63e7",
+  "4e38d410ed31eddae6e589c062ae1f4416baf1eca8ffec16f5fade5bfba82b74",
+  "2de58d9689b4d52c6148abb7123a98180417e642c7fe6a2fdf2941cc9b25b649",
+  "2dc5a6e50af20d068437cfff3e318f32bf9e9339ed53195a054a5d2f1d2651d4",
+  "89d977f3f5ed69a4ec4b20cae4f69c76cd90bccb14a14a0f0e97d59b5c2a122b",
+  "443e64a576b3e5f0cecc1264d8a534363814cb8aba4322caa61523ef0a0dab85",
+  "2b9ce27d0a5c767691e2ec97b771697f1cc7f1c1733851424ea66ae794055398",
+  "6d2d6bb3c4a0ab4fd52b021b0fb067dea9ae33de3f51645a42f177f8a03816b2",
+  "86363cb0b9bf6d7776d8f52d3dc0d1f6adb2b0f0c29d7d79d9a64dcb13ad3449"
+ ],
+ "kcv": "bfcb7290d170911d",
+ "codes": {}
+}
