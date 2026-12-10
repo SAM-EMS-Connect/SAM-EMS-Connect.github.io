@@ -189,14 +189,10 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
 <section id="download" class="dl">
   <div class="wrap">
     <h2 class="h2">Download EMS Connect</h2>
-    <p class="h2s">Enter your details and get the Windows version. On first launch, your email is confirmed with a code.</p>
+    <p class="h2s">EMS Connect is available by invitation. Enter the access code you received from the developer to get the Windows version. The same code is asked once, the first time the program opens.</p>
     <form class="form" id="dlform" onsubmit="return false">
-      <label>Full name</label>
-      <input id="f_name" type="text" autocomplete="name" placeholder="e.g. John Smith">
-      <label>Company / office</label>
-      <input id="f_co" type="text" autocomplete="organization" placeholder="Company name">
-      <label>Email</label>
-      <input id="f_mail" type="email" autocomplete="email" placeholder="name@example.com">
+      <label>Access code</label>
+      <input id="f_code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EMS-XXXX-XXXX-XXXX" style="letter-spacing:.06em;text-transform:uppercase">
 
       <div class="terms">
         <div class="terms-h">End-User Licence Agreement &mdash; summary</div>
@@ -212,10 +208,11 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
       </div>
       <label class="agree"><input id="f_agree" type="checkbox"> I have read and accept the End-User Licence Agreement.</label>
 
-      <button class="dlbtn" id="dlbtn" disabled>Free download</button>
-      <p class="note">Downloads the Windows installer (EMS_Connect_Setup.exe). No administrator rights needed.</p>
+      <button class="dlbtn" id="dlbtn" disabled>Download</button>
+      <p class="note" id="dlmsg">Downloads the Windows installer (EMS_Connect_Setup.exe). No administrator rights needed.</p>
     </form>
-    <p class="meta">Windows 10 / 11 · size ≈ 87 MB · automatic in-app updates</p>
+    <p class="meta">Windows 10 / 11 · size ≈ 90 MB · automatic in-app updates · one code works on one computer</p>
+    <p class="meta">No code? Ask the developer for one.</p>
   </div>
 </section>
 
@@ -225,22 +222,126 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
 
 <script>
 (function(){
-  var RELEASE="https://github.com/SAM-EMS-Connect/SAM-EMS-Connect.github.io/releases/latest/download/EMS_Connect_Setup.exe";
-  var name=document.getElementById('f_name'),co=document.getElementById('f_co'),
-      mail=document.getElementById('f_mail'),agree=document.getElementById('f_agree'),
-      btn=document.getElementById('dlbtn');
-  function ok(){
-    var m=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value.trim());
-    btn.disabled=!(name.value.trim() && co.value.trim() && m && agree.checked);
+  // v3.48: the installer on this site is encrypted. The access code opens it here, in the browser.
+  var ALPH="23456789ABCDEFGHJKLMNPQRSTUVWXYZ", SALT="EMS-Connect-access-code-v1", ITERS=200000;
+  var code=document.getElementById('f_code'),agree=document.getElementById('f_agree'),
+      btn=document.getElementById('dlbtn'),msg=document.getElementById('dlmsg'),busy=false;
+  function norm(v){
+    var s=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if(s.indexOf('EMS')===0)s=s.slice(3);
+    if(s.length!==12)return '';
+    for(var i=0;i<12;i++)if(ALPH.indexOf(s[i])<0)return '';
+    return s;
   }
-  [name,co,mail].forEach(function(el){el.addEventListener('input',ok)});
-  agree.addEventListener('change',ok);
-  try{var s=JSON.parse(localStorage.getItem('emsc_lead')||'{}');
-      if(s.name){name.value=s.name;co.value=s.co||'';mail.value=s.mail||'';ok();}}catch(e){}
-  document.getElementById('dlform').addEventListener('submit',function(){
-    try{localStorage.setItem('emsc_lead',JSON.stringify({name:name.value.trim(),co:co.value.trim(),mail:mail.value.trim(),agreed:true,t:Date.now()}));}catch(e){}
-    window.location.href=RELEASE;
-  });
+  function ok(){btn.disabled=busy||!(norm(code.value)&&agree.checked);}
+  function say(t,bad){msg.textContent=t;msg.style.color=bad?'#f87171':'';}
+  function hex(u){var o='';for(var i=0;i<u.length;i++)o+=(u[i]<16?'0':'')+u[i].toString(16);return o;}
+  function unhex(h){var u=new Uint8Array(h.length/2);for(var i=0;i<u.length;i++)u[i]=parseInt(h.substr(2*i,2),16);return u;}
+  function cat(){var n=0,i;for(i=0;i<arguments.length;i++)n+=arguments[i].length;var o=new Uint8Array(n),p=0;
+    for(i=0;i<arguments.length;i++){o.set(arguments[i],p);p+=arguments[i].length;}return o;}
+  function enc(t){return new TextEncoder().encode(t);}
+  function sha(u){return crypto.subtle.digest('SHA-256',u).then(function(b){return new Uint8Array(b);});}
+
+  // ---- Keccak-f[1600] on 32-bit halves (lane i = s[2i] low, s[2i+1] high) and SHAKE-256 as a key stream
+  var RCL=[1,32898,32906,2147516416,32907,2147483649,2147516545,32777,138,136,2147516425,2147483658,2147516555,139,
+           32905,32771,32770,128,32778,2147483658,2147516545,32896,2147483649,2147516424],
+      RCH=[0,0,2147483648,2147483648,0,0,2147483648,2147483648,0,0,0,0,0,2147483648,2147483648,2147483648,
+           2147483648,2147483648,0,2147483648,2147483648,2147483648,0,2147483648],
+      ROT=[0,1,62,28,27,36,44,6,55,20,3,10,43,25,39,41,45,15,21,8,18,2,61,56,14],
+      PI=new Int32Array(25);
+  (function(){for(var x=0;x<5;x++)for(var y=0;y<5;y++)PI[x+5*y]=y+5*((2*x+3*y)%5);})();
+  var C=new Uint32Array(10),B=new Uint32Array(50);
+  function keccak(s){
+    var x,y,i,r,lo,hi,d0,d1,n;
+    for(var rd=0;rd<24;rd++){
+      for(x=0;x<5;x++){C[2*x]=s[2*x]^s[2*x+10]^s[2*x+20]^s[2*x+30]^s[2*x+40];
+                       C[2*x+1]=s[2*x+1]^s[2*x+11]^s[2*x+21]^s[2*x+31]^s[2*x+41];}
+      for(x=0;x<5;x++){
+        var a=2*((x+4)%5),b=2*((x+1)%5);
+        d0=C[a]^((C[b]<<1)|(C[b+1]>>>31)); d1=C[a+1]^((C[b+1]<<1)|(C[b]>>>31));
+        for(y=0;y<50;y+=10){s[y+2*x]^=d0;s[y+2*x+1]^=d1;}
+      }
+      for(i=0;i<25;i++){
+        r=ROT[i];lo=s[2*i];hi=s[2*i+1];n=2*PI[i];
+        if(r===0){B[n]=lo;B[n+1]=hi;}
+        else if(r<32){B[n]=(lo<<r)|(hi>>>(32-r));B[n+1]=(hi<<r)|(lo>>>(32-r));}
+        else if(r===32){B[n]=hi;B[n+1]=lo;}
+        else{r-=32;B[n]=(hi<<r)|(lo>>>(32-r));B[n+1]=(lo<<r)|(hi>>>(32-r));}
+      }
+      for(y=0;y<50;y+=10)for(x=0;x<10;x+=2){
+        s[y+x]=B[y+x]^(~B[y+(x+2)%10]&B[y+(x+4)%10]);
+        s[y+x+1]=B[y+x+1]^(~B[y+(x+2)%10+1]&B[y+(x+4)%10+1]);
+      }
+      s[0]^=RCL[rd];s[1]^=RCH[rd];
+    }
+  }
+  function shakeXor(seed,data){             // data ^= SHAKE-256(seed), in place (seed shorter than 136 bytes)
+    var s=new Uint32Array(50),b=new Uint8Array(s.buffer),i,p=0,n=data.length,m;
+    for(i=0;i<seed.length;i++)b[i]=seed[i];
+    b[seed.length]^=0x1f;b[135]^=0x80;
+    while(p<n){keccak(s);m=Math.min(136,n-p);for(i=0;i<m;i++)data[p+i]^=b[i];p+=m;}
+  }
+  window.__emsShake=shakeXor;
+
+  function fetchBin(url){return fetch(url,{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('http '+r.status);return r.arrayBuffer();}).then(function(b){return new Uint8Array(b);});}
+
+  function run(){
+    var c=norm(code.value);
+    if(!c||!agree.checked||busy)return;
+    if(!(window.crypto&&crypto.subtle)){say('This browser cannot open the download. Please use a current Chrome, Edge or Firefox.',true);return;}
+    busy=true;ok();say('Checking the access code…');
+    var man,k0,parts=[];
+    fetch('dl/manifest.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
+      if(!r.ok)throw new Error('nofile');return r.json();
+    }).then(function(m){
+      man=m;
+      return crypto.subtle.importKey('raw',enc(c),'PBKDF2',false,['deriveBits']);
+    }).then(function(k){
+      return crypto.subtle.deriveBits({name:'PBKDF2',salt:enc(SALT),iterations:ITERS,hash:'SHA-256'},k,384);
+    }).then(function(bits){
+      var dk=new Uint8Array(bits),w=(man.codes||{})[hex(dk.subarray(0,16))];
+      if(!w)throw new Error('badcode');
+      w=unhex(w);k0=new Uint8Array(32);
+      for(var i=0;i<32;i++)k0[i]=w[i]^dk[16+i];
+      return sha(cat(enc('emsc-kcv'),k0));
+    }).then(function(h){
+      if(hex(h).slice(0,16)!==man.kcv)throw new Error('badcode');
+      if(!man.version||!man.parts||!man.parts.length)throw new Error('nofile');
+      return sha(cat(enc('emsc-file'),k0,enc(String(man.version))));
+    }).then(function(fk){
+      var n=man.parts.length;
+      function step(i){
+        if(i>=n)return Promise.resolve();
+        say('Downloading… part '+(i+1)+' of '+n+'. Please keep this page open.');
+        return fetchBin(man.dir+'/p'+(i<10?'0':'')+i+'.bin').then(function(u){
+          return new Promise(function(res){setTimeout(function(){
+            shakeXor(cat(fk,new Uint8Array([i>>>24&255,i>>>16&255,i>>>8&255,i&255])),u);res(u);},20);});
+        }).then(function(u){
+          return sha(u).then(function(h){
+            if(hex(h)!==man.parts[i])throw new Error('damaged');
+            parts.push(u);return step(i+1);});
+        });
+      }
+      return step(0);
+    }).then(function(){
+      var blob=new Blob(parts,{type:'application/octet-stream'});
+      if(blob.size!==man.size)throw new Error('damaged');
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='EMS_Connect_Setup.exe';
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},60000);
+      say('Done. Open EMS_Connect_Setup.exe from your Downloads folder. The program asks for the same code once.');
+    }).catch(function(e){
+      var m=String(e&&e.message);
+      say(m==='badcode'?'This access code is not valid. Please check it, or contact the developer.':
+          m==='nofile'?'The download is not available right now. Please try again in a few minutes.':
+          m==='damaged'?'The download was damaged on the way. Please try again.':
+          'The download could not be completed. Please check your internet connection and try again.',true);
+    }).then(function(){busy=false;ok();});
+  }
+  code.addEventListener('input',ok);agree.addEventListener('change',ok);
+  document.getElementById('dlform').addEventListener('submit',run);
+  try{localStorage.removeItem('emsc_lead');}catch(e){}
 })();
 </script>
 </body>
