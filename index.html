@@ -200,7 +200,7 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
           <li><b>Engineering responsibility:</b> EMS Connect is a design aid. You remain fully responsible for inputs, results and the final design; all results must be verified by a qualified engineer before use.</li>
           <li><b>No warranty, limited liability:</b> the software is provided "as is"; the author's liability is limited as set out in the agreement.</li>
           <li><b>Licence, no copying:</b> licensed, not sold. No copying, reverse-engineering, redistribution or bypassing of its protection. The licence can be suspended remotely.</li>
-          <li><b>Registration and privacy:</b> your name, company, email and computer are registered and your email is verified; see the agreement for how this data is used.</li>
+          <li><b>Registration and privacy:</b> your name, company, email and computer are registered and your email is verified; each download is also recorded with its code, time, browser, system, language, time zone and screen size; see the agreement for how this data is used.</li>
           <li><b>Third-party software:</b> we do not sell or provide licences for ETABS, SAFE, SAP2000 or other software; you must hold your own valid licences.</li>
           <li><b>Governing law:</b> British Columbia and Canada.</li>
         </ol>
@@ -224,6 +224,37 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
 (function(){
   // v3.48: the installer on this site is encrypted. The access code opens it here, in the browser.
   var ALPH="23456789ABCDEFGHJKLMNPQRSTUVWXYZ", SALT="EMS-Connect-access-code-v1", ITERS=200000;
+  // v3.53: every download is recorded in the developer's own list (code id, version, what happened, browser,
+  // system, language, time zone, screen, size, time taken, page it came from).
+  // The code itself is never sent.  Empty LOG_URL = nothing is recorded.
+  var LOG_URL="https://docs.google.com/forms/d/e/1FAIpQLSfMMGIwA6-pRry7dscJmYRsgkVQkNU8yTfJ7F8sqtu4J3yYpw/formResponse",
+      LOG_F={id:"entry.1739063655", ver:"entry.1200950977", ev:"entry.1492263207", ua:"entry.1686105829",
+             mb:"entry.429158255", secs:"entry.829513952", os:"entry.2115715512", lang:"entry.554190342",
+             tz:"entry.2072879879", scr:"entry.1665612509", from:"entry.1408421230"};
+  function osName(){
+    var u=navigator.userAgent||"",m;
+    if(m=u.match(/Windows NT ([\d.]+)/))return 'Windows NT '+m[1]+(/WOW64|Win64|x64/.test(u)?' 64-bit':'');
+    if(m=u.match(/Mac OS X ([\d_]+)/))return 'macOS '+m[1].replace(/_/g,'.');
+    if(/Android/.test(u))return 'Android';if(/iPhone|iPad/.test(u))return 'iOS';if(/Linux/.test(u))return 'Linux';
+    return (navigator.platform||'');
+  }
+  function logEv(ev,id,ver,mb,secs){
+    if(!LOG_URL)return;
+    try{
+      var b=new URLSearchParams();
+      b.append(LOG_F.id,id||"");b.append(LOG_F.ver,String(ver||""));b.append(LOG_F.ev,ev);
+      b.append(LOG_F.ua,(navigator.userAgent||"").slice(0,180));
+      if(mb)b.append(LOG_F.mb,String(mb));
+      if(secs!=null&&secs!=="")b.append(LOG_F.secs,String(secs));
+      b.append(LOG_F.os,osName());
+      b.append(LOG_F.lang,(navigator.languages||[navigator.language||""]).slice(0,3).join(", "));
+      try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"",o=-new Date().getTimezoneOffset()/60;
+          b.append(LOG_F.tz,tz+" (UTC"+(o>=0?"+":"")+o+")");}catch(e){}
+      try{b.append(LOG_F.scr,screen.width+"x"+screen.height+" @"+(window.devicePixelRatio||1));}catch(e){}
+      b.append(LOG_F.from,(document.referrer||"direct").slice(0,200));
+      fetch(LOG_URL,{method:'POST',mode:'no-cors',keepalive:true,body:b}).catch(function(){});
+    }catch(e){}
+  }
   var code=document.getElementById('f_code'),agree=document.getElementById('f_agree'),
       btn=document.getElementById('dlbtn'),msg=document.getElementById('dlmsg'),busy=false;
   function norm(v){
@@ -291,7 +322,7 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
     if(!c||!agree.checked||busy)return;
     if(!(window.crypto&&crypto.subtle)){say('This browser cannot open the download. Please use a current Chrome, Edge or Firefox.',true);return;}
     busy=true;ok();say('Checking the access code…');
-    var man,k0,parts=[];
+    var man,k0,parts=[],cid="",t0=Date.now();
     fetch('dl/manifest.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
       if(!r.ok)throw new Error('nofile');return r.json();
     }).then(function(m){
@@ -302,12 +333,14 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
     }).then(function(bits){
       var dk=new Uint8Array(bits),w=(man.codes||{})[hex(dk.subarray(0,16))];
       if(!w)throw new Error('badcode');
+      cid=hex(dk.subarray(0,16));
       w=unhex(w);k0=new Uint8Array(32);
       for(var i=0;i<32;i++)k0[i]=w[i]^dk[16+i];
       return sha(cat(enc('emsc-kcv'),k0));
     }).then(function(h){
       if(hex(h).slice(0,16)!==man.kcv)throw new Error('badcode');
       if(!man.version||!man.parts||!man.parts.length)throw new Error('nofile');
+      logEv('started',cid,man.version);
       return sha(cat(enc('emsc-file'),k0,enc(String(man.version))));
     }).then(function(fk){
       var n=man.parts.length;
@@ -331,8 +364,10 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
       document.body.appendChild(a);a.click();
       setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},60000);
       say('Done. Open EMS_Connect_Setup.exe from your Downloads folder. The program asks for the same code once.');
+      logEv('finished',cid,man.version,(man.size/1048576).toFixed(1),Math.round((Date.now()-t0)/1000));
     }).catch(function(e){
       var m=String(e&&e.message);
+      logEv(m==='badcode'?'wrong code':'failed: '+m.slice(0,60),cid,man&&man.version,'',Math.round((Date.now()-t0)/1000));
       say(m==='badcode'?'This access code is not valid. Please check it, or contact the developer.':
           m==='nofile'?'The download is not available right now. Please try again in a few minutes.':
           m==='damaged'?'The download was damaged on the way. Please try again.':
