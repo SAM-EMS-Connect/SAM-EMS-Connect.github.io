@@ -1,7 +1,12 @@
 {
  "features": {
   "project_import": [
-   "ae3bd0ca67508702"
+   "ae3bd0ca67508702",
+   "b0e82a4e44896604"
+  ],
+  "tekla_plugin": [
+   "ae3bd0ca67508702",
+   "b0e82a4e44896604"
   ]
  }
 }
